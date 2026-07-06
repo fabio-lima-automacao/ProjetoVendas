@@ -1,0 +1,196 @@
+/* GLOBAL RESETS & COMPATIBILIDADE (PC, TABLET, IPHONE, ANDROID) */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    overflow-x: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #0f172a;
+    color: #f8fafc;
+    scroll-behavior: smooth;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* NAVBAR RESPONSIVA */
+.navbar {
+    background-color: #1e293b;
+    padding: 20px 0;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.navbar-box {
+    display: block;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    float: left;
+    letter-spacing: 1px;
+}
+
+.logo-blue { color: #38bdf8; }
+.logo-white { color: #ffffff; }
+
+.nav-menu {
+    float: right;
+    margin-top: 5px;
+}
+
+.nav-menu a {
+    color: #94a3b8;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #ffffff;
+}
+
+.nav-menu .btn-nav {
+    background-color: #0284c7;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+}
+
+.navbar-box::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* HERO SECTION */
+.hero {
+    padding: 160px 0 100px 0;
+    background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.95)), url('https://images.unsplash.com/photo-1617791160505-6f006e121980?q=80&w=1200') no-repeat center center/cover;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: #94a3b8;
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+}
+
+.hero-btns a {
+    text-decoration: none;
+    padding: 12px 30px;
+    border-radius: 6px;
+    font-weight: 600;
+    margin: 0 10px;
+    display: inline-block;
+}
+
+.btn-primary { background-color: #0284c7; color: white; }
+.btn-secondary { border: 2px solid #94a3b8; color: #94a3b8; }
+
+/* SEÇÃO DO CATÁLOGO DE VENDAS */
+.products-section {
+    padding: 80px 0;
+    background-color: #0f172a;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-header h2 { font-size: 2rem; color: white; text-transform: uppercase; }
+.section-header p { color: #64748b; margin-top: 10px; }
+.line { width: 65px; height: 4px; background-color: #0284c7; margin: 15px auto 0 auto; border-radius: 2px; }
+
+.products-grid {
+    text-align: center;
+}
+
+.product-card {
+    background-color: #1e293b;
+    width: 31%;
+    margin: 1%;
+    display: inline-block;
+    vertical-align: top;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    text-align: left;
+    transition: transform 0.3s;
+}
+
+.product-card:hover { transform: translateY(-5px); }
+
+.product-image-box {
+    background-color: #334155;
+    height: 200px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-info { padding: 25px; }
+.category { color: #38bdf8; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+.product-info h3 { font-size: 1.2rem; margin: 10px 0; color: white; }
+.description { color: #94a3b8; font-size: 0.9rem; height: 60px; margin-bottom: 20px; overflow: hidden; }
+.price-row { display: table; width: 100%; }
+.price { display: table-cell; font-size: 1.4rem; font-weight: bold; color: #38bdf8; vertical-align: middle; }
+.btn-buy { display: table-cell; text-align: right; background-color: #0284c7; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; cursor: pointer; float: right; }
+
+/* SEÇÃO DE SERVIÇOS */
+.services-section { padding: 80px 0; background-color: #1e293b; }
+.services-grid { text-align: center; margin-top: 40px; }
+.service-box { background-color: #0f172a; width: 31%; margin: 1%; display: inline-block; padding: 30px; border-radius: 8px; text-align: left; border-left: 4px solid #0284c7; }
+.service-box h3 { color: white; margin-bottom: 15px; }
+.service-box p { color: #94a3b8; font-size: 0.95rem; }
+
+/* MODAL DE PAGAMENTO */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); z-index: 10000; }
+.modal-content { background-color: #1e293b; max-width: 500px; margin: 100px auto; padding: 40px; border-radius: 8px; position: relative; color: white; }
+.close-btn { position: absolute; top: 15px; right: 20px; font-size: 1.8rem; cursor: pointer; color: #94a3b8; }
+.modal-price { font-size: 1.6rem; color: #38bdf8; font-weight: bold; margin: 15px 0; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; color: #94a3b8; }
+.form-group select, .form-group input { width: 100%; padding: 12px; border-radius: 6px; border: 1px solid #475569; background-color: #0f172a; color: white; font-size: 1rem; }
+.api-box { background-color: #0f172a; padding: 20px; border-radius: 6px; border: 1px dashed #38bdf8; margin: 20px 0; text-align: center; }
+.btn-confirm-pay { width: 100%; background-color: #22c55e; color: white; border: none; padding: 14px; border-radius: 6px; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 10px; }
+
+/* CONTATO */
+.contact-section { padding: 80px 0; background-color: #0f172a; border-top: 1px solid #1e293b; text-align: center; }
+.contact-box { max-width: 600px; margin: 0 auto; }
+.subtitle { color: #38bdf8; margin: 10px 0 30px 0; font-weight: bold; }
+.info-list p { margin-bottom: 12px; font-size: 1.1rem; }
+.info-list a { color: #38bdf8; text-decoration: none; font-weight: bold; }
+
+.footer { background-color: #0b0f19; padding: 30px 0; text-align: center; font-size: 0.85rem; color: #475569; }
+
+/* MEDIA QUERIES */
+@media (max-width: 992px) { .product-card, .service-box { width: 46%; margin: 2% 1%; } }
+@media (max-width: 768px) {
+    .logo { float: none; display: block; text-align: center; margin-bottom: 15px; }
+    .nav-menu { float: none; display: block; text-align: center; }
+    .nav-menu a { margin: 0 10px; font-size: 0.9rem; }
+    .hero h1 { font-size: 2.2rem; }
+    .product-card, .service-box { width: 96%; margin: 15px auto; display: block; }
+}

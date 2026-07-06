@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ipconfig Automation - Eletroeletrônicos & Automação</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- NAVBAR RESPONSIVA -->
+    <header class="navbar">
+        <div class="container navbar-box">
+            <div class="logo">
+                <span class="logo-blue">IPCONFIG</span><span class="logo-white">_AUTOMATION</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#home">Home</a>
+                <a href="#catalogo">Catálogo</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#contato" class="btn-nav">Fale Conosco</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <h1>Indústria 4.0 & Eletroeletrônicos</h1>
+            <p>Loja especializada em cabos de comunicação para CLP, pendrives industriais e componentes eletrônicos de alta performance.</p>
+            <div class="hero-btns">
+                <a href="#catalogo" class="btn-primary">Ver Produtos</a>
+                <a href="#servicos" class="btn-secondary">Nossos Serviços</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO DE PRODUTOS VENDAS -->
+    <section id="catalogo" class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Catálogo de Produtos</h2>
+                <p>Equipamentos prontos para pronta entrega com fotos reais vinculadas.</p>
+                <div class="line"></div>
+            </div>
+
+            <div class="products-grid">
+                <!-- Produto 1 - Vinculado à imagem Capturar.PNG -->
+                <div class="product-card">
+                    <div class="product-image-box">
+                        <img src="Capturar.PNG" alt="Pendrive Industrial" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                    </div>
+                    <div class="product-info">
+                        <span class="category">Armazenamento Industrial</span>
+                        <h3>Pendrive Robusto Alta Velocidade 64GB</h3>
+                        <p class="description">Ideal para backups de programas de CLP, armazenamento de relatórios SCADA e transporte seguro de firmwares.</p>
+                        <div class="price-row">
+                            <span class="price">R$ 89,90</span>
+                            <button class="btn-buy" onclick="abrirModal('Pendrive Robusto Alta Velocidade 64GB', 89.90)">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 2 - Vinculado à imagem clp S7 1200.jfif -->
+                <div class="product-card">
+                    <div class="product-image-box">
+                        <img src="clp S7 1200.jfif" alt="CLP Siemens S7-1200" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                    </div>
+                    <div class="product-info">
+                        <span class="category">Comunicação & Hardware</span>
+                        <h3>Cabo de Comunicação CLP Siemens S7-1200</h3>
+                        <p class="description">Cabo blindado de alta imunidade a ruídos industriais. Conexão estável via Ethernet / Profinet.</p>
+                        <div class="price-row">
+                            <span class="price">R$ 249,00</span>
+                            <button class="btn-buy" onclick="abrirModal('Cabo Comunicação Siemens S7-1200', 249.00)">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Produto 3 - Placeholder para você adicionar mais fotos no futuro -->
+                <div class="product-card">
+                    <div class="product-image-box">
+                        <div class="placeholder-img" style="display: flex; align-items: center; justify-content: center; height: 100%; font-size: 4rem; background-color: #334155;">⛓️</div>
+                    </div>
+                    <div class="product-info">
+                        <span class="category">Comunicação</span>
+                        <h3>Cabo de Programação Rockwell ControlLogix</h3>
+                        <p class="description">Interface USB para serial/Ethernet compatível com ControlLogix e CompactLogix. Homologado.</p>
+                        <div class="price-row">
+                            <span class="price">R$ 310,00</span>
+                            <button class="btn-buy" onclick="abrirModal('Cabo Rockwell ControlLogix', 310.00)">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE SERVIÇOS TÉCNICOS -->
+    <section id="servicos" class="services-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Serviços Profissionais</h2>
+                <div class="line"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-box">
+                    <h3>Programação de CLP</h3>
+                    <p>Lógica Ladder, blocos funcionais e estruturados para Siemens, Rockwell, Schneider, WEG e Delta.</p>
+                </div>
+                <div class="service-box">
+                    <h3>Sistemas SCADA</h3>
+                    <p>Criação e telas de alta performance em Elipse E3, FactoryTalk View e InTouch HMI.</p>
+                </div>
+                <div class="service-box">
+                    <h3>Adequação NR10</h3>
+                    <p>Montagem, organização de calhas, cabeamento elétrico e proteção lógica de painéis elétricos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DE CHECKOUT & SIMULAÇÃO DE API DE PAGAMENTO -->
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="fecharModal()">&times;</span>
+            <h2 id="modal-product-title">Finalizar Compra</h2>
+            <p id="modal-product-price" class="modal-price"></p>
+            
+            <div class="form-group">
+                <label for="pay-method">Escolha a forma de pagamento:</label>
+                <select id="pay-method" onchange="alterarMetodoPagamento()">
+                    <option value="pix">⚡ PIX (Aprovação Imediata)</option>
+                    <option value="credito">💳 Cartão de Crédito</option>
+                    <option value="debito">💵 Cartão de Débito</option>
+                </select>
+            </div>
+
+            <!-- Área Dinâmica da API Simulado -->
+            <div id="api-payment-area">
+                <!-- Conteúdo gerado via JS -->
+            </div>
+
+            <button class="btn-confirm-pay" onclick="processarPagamentoSimulado()">Confirmar e Processar</button>
+        </div>
+    </div>
+
+    <!-- SEÇÃO DE CONTATO / FOOTER -->
+    <section id="contato" class="contact-section">
+        <div class="container contact-box">
+            <h2>IPCONFIG_AUTOMATION</h2>
+            <p class="subtitle">Soluções Completas em Automação e Componentes Eletroeletrônicos</p>
+            
+            <div class="info-list">
+                <p><strong>📍 Localização:</strong> Fortaleza - CE</p>
+                <p><strong>🆔 CNPJ:</strong> 67.712.251/0001-70</p>
+                <p><strong>📱 WhatsApp:</strong> <a href="https://wa.me/5585996884053" target="_blank">(85) 99688-4053</a></p>
+                <p><strong>📸 Instagram:</strong> <a href="https://www.instagram.com/ipconfig_automation" target="_blank">@ipconfig_automation</a></p>
+                <p><strong>✉️ E-mail:</strong> <a href="mailto:afbl.fabio@gmail.com">afbl.fabio@gmail.com</a></p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 IPCONFIG_AUTOMATION. Todos os direitos reservados. Hospedado no GitHub Pages.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
